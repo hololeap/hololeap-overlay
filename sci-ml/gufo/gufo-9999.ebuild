@@ -32,6 +32,7 @@ RDEPEND="
 	${ROCM_DEPS}
 	dev-libs/icu:=
 	dev-libs/openssl:=
+	dev-util/xrt
 	media-libs/libjpeg-turbo:=
 	media-libs/libpng:=
 	media-libs/libsndfile
