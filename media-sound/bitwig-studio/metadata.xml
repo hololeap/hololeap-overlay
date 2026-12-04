@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>hololeap@protonmail.com</email>
+		<name>hololeap</name>
+	</maintainer>
+	<use>
+		<flag name="jack">Pull in a JACK implementation for the JACK audio backend</flag>
+		<flag name="pipewire">Install the PipeWire audio backend</flag>
+	</use>
+</pkgmetadata>
