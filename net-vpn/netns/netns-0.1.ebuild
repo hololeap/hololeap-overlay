@@ -54,6 +54,6 @@ src_install() {
 	if use tor; then
 		insinto "/etc/dnscrypt-proxy"
 		doins "${FILESDIR}/dnscrypt-proxy-tor.toml"
-		doins "${FILESDIR}/forwarding-rules-tor.toml"
+		doins "${FILESDIR}/forwarding-rules-tor.txt"
 	fi
 }
