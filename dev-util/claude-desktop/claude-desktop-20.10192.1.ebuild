@@ -9,7 +9,7 @@ CHROMIUM_LANGS="af am ar bg bn ca cs da de el en-GB es es-419 et fa fi fil fr gu
 	hi hr hu id it ja kn ko lt lv ml mr ms nb nl pl pt-BR pt-PT ro ru sk sl sr
 	sv sw ta te th tr uk ur vi zh-CN zh-TW"
 
-inherit chromium-2 desktop linux-info optfeature pax-utils unpacker xdg
+inherit chromium-2 desktop optfeature pax-utils unpacker xdg
 
 DESCRIPTION="Desktop application for Claude.ai, including Claude Code"
 HOMEPAGE="https://claude.ai/download"
@@ -25,7 +25,7 @@ S="${WORKDIR}"
 LICENSE="all-rights-reserved BSD MIT Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="cowork gnome"
+IUSE="gnome"
 RESTRICT="bindist mirror strip"
 
 # Libraries taken from the NEEDED entries of the bundled ELF objects,
@@ -58,11 +58,6 @@ RDEPEND="
 	x11-libs/libXrandr
 	x11-libs/pango
 	x11-misc/xdg-utils
-	cowork? (
-		app-emulation/qemu
-		app-emulation/virtiofsd
-		arm64? ( sys-firmware/edk2-bin )
-	)
 	gnome? ( dev-libs/gjs )
 "
 
@@ -71,12 +66,6 @@ QA_PREBUILT="${DIR#/}/*"
 
 pkg_pretend() {
 	chromium_suid_sandbox_check_kernel_config
-
-	if use cowork && [[ ${MERGE_TYPE} != buildonly ]]; then
-		CONFIG_CHECK="~VHOST_VSOCK"
-		WARNING_VHOST_VSOCK="CONFIG_VHOST_VSOCK is required for Cowork to talk to its virtual machine"
-		check_extra_config
-	fi
 }
 
 src_prepare() {
@@ -125,10 +114,6 @@ src_install() {
 			> "${T}"/com.anthropic.Claude.SearchProvider.service || die
 		insinto /usr/share/dbus-1/services
 		doins "${T}"/com.anthropic.Claude.SearchProvider.service
-	fi
-
-	if use amd64 && use cowork; then
-		dosym -r /usr/share/edk2/OvmfX64 /usr/share/OVMF
 	fi
 }
 
